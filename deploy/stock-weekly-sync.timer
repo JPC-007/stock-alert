@@ -1,0 +1,9 @@
+[Unit]
+Description=Run weekly bar sync at 18:00 on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 18:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

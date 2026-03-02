@@ -1,0 +1,9 @@
+[Unit]
+Description=Run stock watch every 3 minutes on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09,10,11,13,14,15:0/3:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

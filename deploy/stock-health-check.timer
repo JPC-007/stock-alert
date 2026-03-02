@@ -1,0 +1,9 @@
+[Unit]
+Description=Run stock health check at 16:00 on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 16:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

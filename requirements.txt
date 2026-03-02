@@ -1,0 +1,11 @@
+SQLAlchemy==2.0.38
+PyMySQL==1.1.1
+psycopg2-binary==2.9.10
+httpx==0.28.1
+requests==2.32.3
+python-dotenv==1.0.1
+chinese-calendar>=1.9,<2
+tushare==1.4.24
+alibabacloud_dysmsapi20170525==2.0.24
+alibabacloud_tea_openapi==0.4.3
+lark-oapi==1.5.3

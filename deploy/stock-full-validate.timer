@@ -1,0 +1,9 @@
+[Unit]
+Description=Run stock full validation on Sundays
+
+[Timer]
+OnCalendar=Sun *-*-* 16:10:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

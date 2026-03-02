@@ -1,0 +1,12 @@
+[Unit]
+Description=Stock Alert WL Calc
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/stock-alert/app
+EnvironmentFile=/opt/stock-alert/config/.env
+Environment=PYTHONPATH=/opt/stock-alert/app
+ExecStart=/opt/stock-alert/venv/bin/python scripts/run_wl_calc.py
+StandardOutput=append:/var/log/stock-alert/wl_calc.log
+StandardError=append:/var/log/stock-alert/wl_calc.log

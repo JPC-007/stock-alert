@@ -1,0 +1,12 @@
+[Unit]
+Description=Stock Alert Price Watch
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/stock-alert/app
+EnvironmentFile=/opt/stock-alert/config/.env
+Environment=PYTHONPATH=/opt/stock-alert/app
+ExecStart=/opt/stock-alert/venv/bin/python scripts/run_price_watch.py
+StandardOutput=append:/var/log/stock-alert/price_watch.log
+StandardError=append:/var/log/stock-alert/price_watch.log

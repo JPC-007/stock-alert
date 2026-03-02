@@ -1,0 +1,17 @@
+[Unit]
+Description=Stock Alert Feishu Chat (Long Connection)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stock-alert/app
+EnvironmentFile=/opt/stock-alert/config/.env
+Environment=PYTHONPATH=/opt/stock-alert/app
+ExecStart=/opt/stock-alert/venv/bin/python scripts/run_feishu_chat_ws.py
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/stock-alert/stock-chat.log
+StandardError=append:/var/log/stock-alert/stock-chat.log
+
+[Install]
+WantedBy=multi-user.target

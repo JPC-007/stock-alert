@@ -1,0 +1,12 @@
+[Unit]
+Description=Stock Alert Weekly Bar Sync
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/stock-alert/app
+EnvironmentFile=/opt/stock-alert/config/.env
+Environment=PYTHONPATH=/opt/stock-alert/app
+ExecStart=/opt/stock-alert/venv/bin/python scripts/run_weekly_bar_sync.py
+StandardOutput=append:/var/log/stock-alert/weekly_sync.log
+StandardError=append:/var/log/stock-alert/weekly_sync.log

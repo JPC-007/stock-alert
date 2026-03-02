@@ -1,0 +1,9 @@
+[Unit]
+Description=Run WL calc at 18:05 on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 18:05:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

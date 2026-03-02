@@ -1,0 +1,9 @@
+# Daily 08:30 sync stocks
+30 8 * * 1-5 cd /opt/stock-alert/app && /opt/stock-alert/venv/bin/python scripts/run_symbol_sync.py >> /var/log/stock-alert/symbol_sync.log 2>&1
+
+# Daily 18:00 sync weekly bars + recalc WL
+0 18 * * 1-5 cd /opt/stock-alert/app && /opt/stock-alert/venv/bin/python scripts/run_weekly_bar_sync.py >> /var/log/stock-alert/weekly_sync.log 2>&1
+5 18 * * 1-5 cd /opt/stock-alert/app && /opt/stock-alert/venv/bin/python scripts/run_wl_calc.py >> /var/log/stock-alert/wl_calc.log 2>&1
+
+# Intraday watch every 3 minutes
+*/3 9-11,13-15 * * 1-5 cd /opt/stock-alert/app && /opt/stock-alert/venv/bin/python scripts/run_price_watch.py >> /var/log/stock-alert/price_watch.log 2>&1
